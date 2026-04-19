@@ -1,0 +1,111 @@
+.my-modal__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: none;
+	justify-content: center;
+	align-items: center;
+	padding: 24px;
+	background-color: rgb(0 0 0 / 45%);
+}
+
+.my-modal__overlay_open {
+	display: flex;
+}
+
+.my-modal__container {
+	position: relative;
+	width: min(100%, 520px);
+	max-height: calc(100vh - 48px);
+	padding: 28px 32px 32px;
+	overflow: auto;
+	background-color: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+	transform: translateY(8px);
+	opacity: 0;
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+}
+
+.my-modal__container_open {
+	transform: translateY(0);
+	opacity: 1;
+}
+
+.my-modal__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.my-modal__title {
+	margin: 0;
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 24px;
+}
+
+.my-modal__close-button {
+	display: flex;
+	flex: 0 0 auto;
+	justify-content: center;
+	align-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: #1a1a1a;
+	background-color: transparent;
+	border: 0;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.my-modal__close-button:hover {
+	background-color: #f2f2f2;
+}
+
+.my-modal__close-button:focus-visible {
+	outline: 2px solid #fed700;
+	outline-offset: 2px;
+}
+
+.my-modal__close-icon {
+	position: relative;
+	width: 16px;
+	height: 16px;
+}
+
+.my-modal__close-icon::before,
+.my-modal__close-icon::after {
+	position: absolute;
+	top: 7px;
+	left: 0;
+	width: 16px;
+	height: 2px;
+	background-color: currentcolor;
+	border-radius: 2px;
+	content: '';
+}
+
+.my-modal__close-icon::before {
+	transform: rotate(45deg);
+}
+
+.my-modal__close-icon::after {
+	transform: rotate(-45deg);
+}
+
+@media (width <= 520px) {
+	.my-modal__overlay {
+		padding: 16px;
+	}
+
+	.my-modal__container {
+		max-height: calc(100vh - 32px);
+		padding: 24px 20px;
+	}
+}

@@ -1,0 +1,10 @@
+{
+ "jsc": {
+   "target": "es2020",
+   "externalHelpers": true
+ },
+ "module": {
+   "type": "es6"
+ },
+ "minify": true
+}
